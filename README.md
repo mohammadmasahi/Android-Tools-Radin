@@ -31,3 +31,6 @@ Each project has its own overview and version folders. Source and documentation 
 | [بازیابی بسته‌های POCO](./poco-restore/) | [v1.0.0](./poco-restore/v1.0.0/) | سورس موجود |
 
 هر پروژه راهنمای اختصاصی و پوشه نسخه‌های مجزا دارد. سورس و مستندات جدا نگهداری می‌شوند؛ بسته‌های اجرایی خارج از Git آماده شده‌اند و پس از بررسی، می‌توانند با نام پروژه و نسخه در بخش انتشارها قرار گیرند. وجود نسخه در آرشیو به معنی تأیید اجرای آن نیست.
+
+## Imported Projects | پروژه‌های واردشده
+[Project Index | فهرست پروژه‌ها](PROJECT_INDEX.md)
