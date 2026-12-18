@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/widget_root" android:layout_width="match_parent" android:layout_height="match_parent"
+    android:layoutDirection="ltr" android:orientation="vertical" android:paddingHorizontal="8dp"
+    android:paddingVertical="1dp" android:background="@drawable/widget_background">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="0dp"
+        android:layout_weight="1" android:orientation="horizontal" android:gravity="center_vertical">
+        <TextView android:id="@+id/widget_v4_flag" android:layout_width="64dp"
+            android:layout_height="wrap_content" android:includeFontPadding="false" android:textDirection="ltr"
+            android:text="🌐  IPv4" android:textSize="11sp" android:textColor="#8CF6B0" />
+        <TextView android:id="@+id/widget_v4_value" android:layout_width="0dp"
+            android:layout_height="match_parent" android:layout_weight="1" android:gravity="start|center_vertical"
+            android:includeFontPadding="false" android:textDirection="firstStrong" android:fontFamily="monospace"
+            android:maxLines="1" android:ellipsize="middle" android:autoSizeTextType="uniform"
+            android:autoSizeMinTextSize="7sp" android:autoSizeMaxTextSize="11sp" android:autoSizeStepGranularity="1sp"
+            android:text="لمس برای بررسی" android:textColor="#EDF9F1" />
+    </LinearLayout>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="0dp"
+        android:layout_weight="1" android:orientation="horizontal" android:gravity="center_vertical">
+        <TextView android:id="@+id/widget_v6_flag" android:layout_width="64dp"
+            android:layout_height="wrap_content" android:includeFontPadding="false" android:textDirection="ltr"
+            android:text="🌐  IPv6" android:textSize="11sp" android:textColor="#8CF6B0" />
+        <TextView android:id="@+id/widget_v6_value" android:layout_width="0dp"
+            android:layout_height="match_parent" android:layout_weight="1" android:gravity="start|center_vertical"
+            android:includeFontPadding="false" android:textDirection="firstStrong" android:fontFamily="monospace"
+            android:maxLines="1" android:ellipsize="middle" android:autoSizeTextType="uniform"
+            android:autoSizeMinTextSize="7sp" android:autoSizeMaxTextSize="11sp" android:autoSizeStepGranularity="1sp"
+            android:text="لمس برای بررسی" android:textColor="#EDF9F1" />
+    </LinearLayout>
+</LinearLayout>

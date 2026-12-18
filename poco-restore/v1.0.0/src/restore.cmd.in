@@ -1,0 +1,129 @@
+@echo off
+setlocal
+set "ADB_RESTORE_SELF=%~f0"
+powershell.exe -NoLogo -NoProfile -Command "$s=[IO.File]::ReadAllText($env:ADB_RESTORE_SELF); $i=$s.IndexOf([Environment]::NewLine+'# PS_PAYLOAD'); if($i -lt 0){throw 'Payload missing'}; & ([scriptblock]::Create($s.Substring($i)))"
+exit /b %errorlevel%
+# PS_PAYLOAD
+$ErrorActionPreference='Stop'
+$baseJson=@'
+@@REFERENCE_JSON@@
+'@
+$base=@($baseJson | ConvertFrom-Json)
+$baseMap=@{}; foreach($b in $base){$baseMap[$b.name]=$b}
+$folder=Split-Path -Parent $env:ADB_RESTORE_SELF
+$stamp=Get-Date -Format 'yyyyMMdd_HHmmss_fff'
+$logDir=Join-Path $env:USERPROFILE "ADB_Restore_$stamp"
+New-Item -ItemType Directory -Path $logDir | Out-Null
+$log=Join-Path $logDir 'operations.txt'
+function Say([string]$s){Write-Host $s; Add-Content -LiteralPath $log -Value $s -Encoding UTF8}
+$localAdb=Join-Path $folder 'adb.exe'
+if(Test-Path -LiteralPath $localAdb){$adb=$localAdb}else{$adb=(Get-Command adb.exe -ErrorAction Stop).Source}
+# Run native adb; quote Android shell component dollar signs for the remote shell.
+function Read-Adb([string[]]$a){
+  $old=$ErrorActionPreference; $ErrorActionPreference='Continue'
+  try {$o=@(& $adb @a 2>&1 | ForEach-Object {"$_"}); $rc=$LASTEXITCODE} finally {$ErrorActionPreference=$old}
+  if($rc -ne 0){throw "adb $($a -join ' ') failed: $($o -join ' ')"}
+  return $o
+}
+function Prop([string]$name){return ((Read-Adb @('shell','getprop',$name)) -join '').Trim()}
+function Read-List([string[]]$a){$m=@{}; $o=@(Read-Adb $a); foreach($l in $o){if($l -match '^package:([A-Za-z0-9_.]+)\s*$'){$m[$Matches[1]]=$true}}; if($m.Count -eq 0){throw 'Empty package list; aborting.'}; return $m}
+function Snapshot([string]$label){
+  $known=Read-List @('shell','pm','list','packages','-u','--user','0')
+  $inst=Read-List @('shell','pm','list','packages','--user','0')
+  $sys=Read-List @('shell','pm','list','packages','-s','-u','--user','0')
+  $raw=@(Read-Adb @('shell','dumpsys','package','packages'))
+  $map=@{}; $p=$null; $user=-1; $section=''; $version=''
+  foreach($l in $raw){
+    if($l -match '^Hidden system packages:'){break}
+    if($l -match '^  Package \[([^\]]+)\]'){$p=$Matches[1];$user=-1;$section='';$version='';continue}
+    if($l -match '^    versionCode=(\d+)'){$version=$Matches[1];continue}
+    if($l -match '^    User (\d+): (.*)$'){
+      $user=[int]$Matches[1];$state=$Matches[2];$section=''
+      if($user -eq 0 -and $p -and $known.ContainsKey($p)){
+        $props=@{}; foreach($m in [regex]::Matches($state,'(\w+)=(\S+)')){$props[$m.Groups[1].Value]=$m.Groups[2].Value}
+        foreach($key in @('installed','enabled','suspended','hidden')){if(-not $props.ContainsKey($key)){throw "Missing $key for $p"}}
+        $map[$p]=[pscustomobject]@{name=$p;installed=($props.installed -eq 'true');enabled=[int]$props.enabled;suspended=($props.suspended -eq 'true');hidden=($props.hidden -eq 'true');system=$sys.ContainsKey($p);version=$version;on=@();off=@()}
+      };continue
+    }
+    if($user -ne 0 -or -not $p -or -not $map.ContainsKey($p)){continue}
+    if($l -match '^      (enabledComponents|disabledComponents):\s*$'){$section=$Matches[1];continue}
+    if($section -and $l -match '^        ([A-Za-z0-9_.$]+)\s*$'){
+      if($section -eq 'enabledComponents'){$map[$p].on+= $Matches[1]}else{$map[$p].off+= $Matches[1]};continue
+    };$section=''
+  }
+  foreach($n in $known.Keys){if(-not $map.ContainsKey($n)){throw "Package missing from dump: $n"};if($map[$n].installed -ne $inst.ContainsKey($n)){throw "Package list changed during capture: $n. Retry."}}
+  @($map.Values | Sort-Object name) | ConvertTo-Json -Depth 6 | Set-Content -LiteralPath (Join-Path $logDir "$label.json") -Encoding UTF8
+  return $map
+}
+$script:plan=New-Object 'System.Collections.Generic.List[object]'
+function Add-Step([string]$op,[string]$target,[string]$phase){$script:plan.Add([pscustomobject]@{op=$op;target=$target;phase=$phase})}
+function Comp-State($x,[string]$name){if($x.on -contains $name){return 1};if($x.off -contains $name){return 2};return 0}
+$stateOps=@('default-state','enable','disable','disable-user','disable-until-used')
+function Build-Plan($now,[bool]$components,[bool]$newApps){
+  $script:plan.Clear()
+  foreach($b in $base){
+    $n=$b.name
+    if(-not $now.ContainsKey($n)){if($b.installed){Say "MISSING APK: $n (manual reinstall required)"};continue}
+    $c=$now[$n]
+    if(-not $b.installed){if($c.installed){Add-Step 'uninstall' $n 'package'};continue}
+    $reinstall=-not $c.installed
+    if($reinstall){Add-Step 'install-existing' $n 'package'}
+    if($c.hidden -ne $b.hidden){if($b.hidden){Add-Step 'hide' $n 'package'}else{Add-Step 'unhide' $n 'package'}}
+    if($reinstall -or $c.enabled -ne $b.enabled){Add-Step $stateOps[$b.enabled] $n 'package'}
+    if($c.suspended -ne $b.suspended -or ($reinstall -and $b.suspended)){if($b.suspended){Add-Step 'suspend' $n 'package'}else{Add-Step 'unsuspend' $n 'package'}}
+    if($components -and $b.version -and $b.version -eq $c.version){
+      $names=@(@($b.on)+@($b.off)+@($c.on)+@($c.off) | Sort-Object -Unique)
+      foreach($name in $names){if(-not $name){continue};$want=Comp-State $b $name;$have=Comp-State $c $name;if($want -ne $have -or ($reinstall -and $want -ne 0)){Add-Step $stateOps[$want] "$n/$name" 'component'}}
+    }elseif($components -and (($b.on.Count+$b.off.Count+$c.on.Count+$c.off.Count) -gt 0)){Say "COMPONENTS SKIPPED (version mismatch): $n"}
+  }
+  foreach($n in ($now.Keys | Sort-Object)){if(-not $baseMap.ContainsKey($n) -and $now[$n].installed){if($newApps -and -not $now[$n].system){Add-Step 'uninstall' $n 'new-app'}else{Say "EXTRA APP KEPT: $n"}}}
+}
+function Execute-Step($step){
+  $t=$step.target
+  # Valid package/component names are obtained from Package Manager only.
+  if($t -notmatch '^[A-Za-z0-9_.]+(/[A-Za-z0-9_.$]+)?$'){Say "INVALID TARGET: $t";return}
+  $q="'$t'" # remote shell single quotes preserve nested class dollar signs
+  switch($step.op){
+    'uninstall' {$cmd="pm uninstall -k --user 0 $q"}
+    'install-existing' {$cmd="cmd package install-existing --user 0 $q"}
+    default {$cmd="pm $($step.op) --user 0 $q"}
+  }
+  Say "RUN: adb shell $cmd"
+  try{$out=Read-Adb @('shell',$cmd);foreach($line in $out){Say $line}}catch{Say "FAILED: $_"}
+}
+try{
+  if(((Read-Adb @('get-state')) -join '').Trim() -ne 'device'){throw 'Connect exactly one authorized device.'}
+  $serial=((Read-Adb @('get-serialno')) -join '').Trim()
+  Say "Connected serial: $serial"
+  if((Prop 'ro.product.device') -ne 'surya' -or (Prop 'ro.product.model') -ne 'M2007J20CG' -or (Prop 'ro.build.version.incremental') -ne 'V14.0.2.0.SJGIDXM' -or (Prop 'ro.build.version.sdk') -ne '31'){throw 'Device / ROM mismatch. No changes applied.'}
+  if(((Read-Adb @('shell','am','get-current-user')) -join '').Trim() -ne '0'){throw 'Switch to owner user 0 first.'}
+  # Pin all later commands to the confirmed USB device.
+  $adbExe=$adb
+  function Read-Adb([string[]]$a){$old=$ErrorActionPreference;$ErrorActionPreference='Continue';try{$o=@(& $adbExe -s $serial @a 2>&1 | ForEach-Object {"$_"});$rc=$LASTEXITCODE}finally{$ErrorActionPreference=$old};if($rc -ne 0){throw "adb $($a -join ' ') failed: $($o -join ' ')"};return $o}
+  if(((Read-Adb @('shell','settings','get','global','device_provisioned')) -join '').Trim() -ne '1' -or ((Read-Adb @('shell','settings','--user','0','get','secure','user_setup_complete')) -join '').Trim() -ne '1'){throw 'Finish Android setup before restore.'}
+  Say 'Reading current package state (no phone changes)...'
+  $before=Snapshot 'before'
+  $baseJson | Set-Content -LiteralPath (Join-Path $logDir 'reference.json') -Encoding UTF8
+  Say 'Restore scope: User 0 only. Reference: supplied POCO report.'
+  $components=(Read-Host 'Restore component overrides for matching app versions too? Type COMPONENTS to opt in') -ceq 'COMPONENTS'
+  $newApps=(Read-Host 'Uninstall new non-system apps not in reference (may lose access to data)? Type REMOVE NEW to opt in') -ceq 'REMOVE NEW'
+  Build-Plan $before $components $newApps
+  Say "Planned operations: $($plan.Count)"
+  foreach($step in $plan){Say "$($step.phase): $($step.op) $($step.target)"}
+  Say "Logs: $logDir"
+  if($plan.Count -eq 0){Say 'No executable changes planned.';return}
+  if((Read-Host 'Review list. Type RESTORE to execute') -cne 'RESTORE'){Say 'Cancelled. No changes made.';return}
+  # Install and enable existing packages before removing packages from baseline.
+  foreach($step in @($plan | Where-Object {$_.op -eq 'install-existing'})){Execute-Step $step}
+  foreach($step in @($plan | Where-Object {$_.phase -eq 'package' -and $_.op -notin @('install-existing','uninstall')})){Execute-Step $step}
+  foreach($step in @($plan | Where-Object {$_.phase -eq 'component'})){Execute-Step $step}
+  foreach($step in @($plan | Where-Object {$_.op -eq 'uninstall'})){Execute-Step $step}
+  Say 'Verifying final state...'
+  $after=Snapshot 'after'
+  Build-Plan $after $components $newApps
+  Say "Remaining executable differences: $($plan.Count)"
+  foreach($step in $plan){Say "UNRESOLVED: $($step.op) $($step.target)"}
+  Say 'Review MISSING APK, EXTRA APP KEPT, COMPONENTS SKIPPED, FAILED and UNRESOLVED lines.'
+  Say 'Suspend owner, removed-package internal flags, permissions, APK versions and app data are not cloned.'
+  Say "Logs: $logDir"
+}catch{Say "STOPPED: $_";exit 1}

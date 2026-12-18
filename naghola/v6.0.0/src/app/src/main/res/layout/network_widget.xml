@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/network_root" android:layout_width="match_parent" android:layout_height="match_parent"
+    android:layoutDirection="ltr" android:orientation="vertical" android:padding="10dp" android:background="@drawable/widget_background">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+        <TextView android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:text="Naghola Network" android:textSize="13sp" android:textStyle="bold" android:textColor="#8CF6B0" />
+        <TextView android:id="@+id/network_details" android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:paddingHorizontal="8dp" android:text="Details" android:textSize="12sp" android:textColor="#8CF6B0" />
+        <TextView android:id="@+id/network_updated" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="12sp" android:textColor="#B5CFC6" />
+    </LinearLayout>
+    <TextView android:id="@+id/network_line" android:layout_width="match_parent" android:layout_height="wrap_content" android:ellipsize="end" android:maxLines="1" android:textSize="12sp" android:textColor="#F4F9F6" />
+    <TextView android:id="@+id/network_ipv4" android:layout_width="match_parent" android:layout_height="wrap_content" android:ellipsize="middle" android:maxLines="1" android:textSize="11sp" android:fontFamily="monospace" android:textColor="#F4F9F6" />
+    <TextView android:id="@+id/network_ipv6" android:layout_width="match_parent" android:layout_height="wrap_content" android:ellipsize="middle" android:maxLines="1" android:textSize="11sp" android:fontFamily="monospace" android:textColor="#F4F9F6" />
+    <TextView android:id="@+id/network_dns" android:layout_width="match_parent" android:layout_height="wrap_content" android:ellipsize="end" android:maxLines="1" android:textSize="11sp" android:textColor="#B5CFC6" />
+</LinearLayout>

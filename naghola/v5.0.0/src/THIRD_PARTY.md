@@ -1,0 +1,11 @@
+# Android tunnel engine
+
+Naghola proxy uses the GPL-3.0-or-later sing-box-lx Android library. The included bridge, APK and corresponding application source may be copied, modified and redistributed under GPL-3.0-or-later. Original notices and source for the loaded native code and its Java bindings are available from the release project.
+
+- Engine publisher and original notice: [sing-box-lx](https://github.com/Leadaxe/sing-box-lx)
+- Pinned source: [sing-box-lx v1.14.6-lx.41](https://github.com/Leadaxe/sing-box-lx/tree/v1.14.6-lx.41)
+- Pinned build and SHA-256: [publisher release](https://github.com/Leadaxe/sing-box-lx/releases/tag/v1.14.6-lx.41)
+- Base project: [SagerNet/sing-box](https://github.com/SagerNet/sing-box)
+- Binding generator: [SagerNet/gomobile](https://github.com/SagerNet/gomobile)
+
+The APK carries the Android binding classes and the bridge. The publisher archive is obtained by the user in the app. It is not part of the application source ZIP. The archive's SHA-256 is checked against the pinned release or the SHA-256 served by the fixed GitHub release API. The application installs the library for the current Android architecture after the binding compatibility check. When a compatible update installs, a new core service session loads the new copy.

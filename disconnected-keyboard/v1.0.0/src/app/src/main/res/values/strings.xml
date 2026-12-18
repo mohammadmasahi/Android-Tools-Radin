@@ -1,0 +1,13 @@
+<resources>
+    <string name="app_name">Disconnected Keyboard</string>
+    <string name="english">English</string>
+    <string name="persian">فارسی</string>
+    <style name="AppTheme" parent="android:style/Theme.Material.NoActionBar">
+        <item name="android:fontFamily">sans</item>
+        <item name="android:windowBackground">#151418</item>
+        <item name="android:colorAccent">#C6B9E4</item>
+        <item name="android:navigationBarColor">#151418</item>
+        <item name="android:statusBarColor">#151418</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+</resources>

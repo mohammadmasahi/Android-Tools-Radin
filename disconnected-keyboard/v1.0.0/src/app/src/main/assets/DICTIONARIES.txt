@@ -1,0 +1,13 @@
+English and Persian suggestions include adapted word lists from FrequencyWords
+by Hermit Dave (2018 corpus; source uses OpenSubtitles).
+https://github.com/hermitdave/FrequencyWords
+https://github.com/hermitdave/FrequencyWords/tree/master/content/2018/en
+https://github.com/hermitdave/FrequencyWords/tree/master/content/2018/fa
+
+The adapted lists words_en.txt and words_fa.txt are available under
+Creative Commons Attribution-ShareAlike 4.0 International.
+https://creativecommons.org/licenses/by-sa/4.0/
+
+Changes: removed counts and entries outside each writing system, normalized
+Persian Yeh and Kaf, deduplicated and limited the lists, and added common
+words and Persian spellings with zero-width non-joiners.

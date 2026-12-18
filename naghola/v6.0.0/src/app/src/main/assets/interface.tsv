@@ -1,0 +1,150 @@
+تنظیمات	Settings	Настройки	设置	الإعدادات	Ayarlar
+نتایج	Results	Результаты	结果	النتائج	Sonuçlar
+پایش	Scan	Проверка	扫描	الفحص	Tarama
+نوع‌ها	Types	Протоколы	协议	الأنواع	Türler
+گزارش	Log	Журнал	日志	السجل	Günlük
+؟	?	?	?	؟	?
+به‌روزرسانی	Refresh	Обновить	刷新	تحديث	Yenile
+نشست‌های قبلی	Sessions	Сеансы	历史会话	الجلسات	Oturumlar
+پینگ سریع	Quick ping	Быстрый пинг	快速测速	فحص سريع	Hızlı ping
+پروکسی‌ها	Proxies	Прокси	代理	الوكلاء	Proxy'ler
+کانفیگ‌ها	Configs	Конфигурации	配置	التكوينات	Yapılandırmalar
+ریجن خروجی	Exit region	Регион выхода	出口地区	منطقة الخروج	Çıkış bölgesi
+همهٔ ریجن‌ها	All regions	Все регионы	全部地区	كل المناطق	Tüm bölgeler
+جست‌وجوی کشور یا کد ISO	Country or ISO code	Страна или код ISO	搜索国家或 ISO 代码	البلد أو رمز ISO	Ülke veya ISO kodu
+ترتیب  ·  ارائه‌دهنده	Sort · Source	Порядок · Источник	按来源排序	الترتيب حسب المصدر	Kaynağa göre sırala
+ترتیب  ·  پینگ	Sort · Latency	Порядок · Задержка	按延迟排序	الترتيب حسب التأخير	Gecikmeye göre sırala
+ذخیرهٔ همه	Save all	Сохранить всё	保存全部	حفظ الكل	Tümünü kaydet
+توقف	Stop	Остановить	停止	إيقاف	Durdur
+ادامهٔ آزمون	Resume test	Продолжить	继续测试	متابعة الفحص	Teste devam et
+انتخاب منابع	Select sources	Выбрать источники	选择来源	اختيار المصادر	Kaynak seç
+به‌روزرسانی عادی	One-time scan	Разовая проверка	单次扫描	فحص مرة واحدة	Tek seferlik tarama
+پایش مضاعف	Background	Фоновая проверка	后台监测	الفحص في الخلفية	Arka plan
+انتخاب نوع	Types	Протоколы	协议	الأنواع	Türler
+انتخاب همهٔ منابع	Select all	Выбрать все	全选	تحديد الكل	Tümünü seç
+پاک کردن انتخاب	Clear	Снять выбор	清除选择	مسح التحديد	Seçimi temizle
+همهٔ نوع‌های انتخابی	All selected types	Все выбранные	全部所选协议	كل الأنواع المحددة	Seçilen tüm türler
+آزمون ارتباط منابع انتخابی	Check selected sources	Проверить источники	测试所选来源	فحص المصادر المختارة	Seçili kaynakları denetle
+شروع به‌روزرسانی	Start scan	Начать проверку	开始扫描	بدء الفحص	Taramayı başlat
+پایش پس‌زمینه	Background monitoring	Фоновый мониторинг	后台监测	المراقبة في الخلفية	Arka plan izleme
+آمادهٔ پایش	Ready to monitor	Готово к мониторингу	可开始监测	جاهز للمراقبة	İzlemeye hazır
+زمان تقریبی	Estimated time	Осталось примерно	预计剩余时间	الوقت التقديري	Tahmini süre
+مسیر بدون VPN	Without VPN	Без VPN	不使用 VPN	دون VPN	VPN olmadan
+مسیر با VPN	With VPN	С VPN	使用 VPN	مع VPN	VPN ile
+آزمون مداوم در پس‌زمینه	Repeat in background	Повторять в фоне	后台连续测试	تكرار الفحص في الخلفية	Arka planda tekrarla
+ذخیرهٔ جداگانهٔ هر نشست	Save each session separately	Сохранять отдельные сеансы	单独保存每次会话	حفظ كل جلسة على حدة	Her oturumu ayrı kaydet
+شروع پایش پس‌زمینه	Start monitoring	Начать мониторинг	开始后台监测	بدء المراقبة	İzlemeyi başlat
+توقف آزمون	Stop test	Остановить проверку	停止测试	إيقاف الفحص	Testi durdur
+نتایج مقایسهٔ شبکه	Compare routes	Сравнить маршруты	比较网络路径	مقارنة المسارات	Rotaları karşılaştır
+پاسخ مستقیم تأییدشده	Verified on direct route	Подтверждён без VPN	已通过直连验证	نجح في الاتصال المباشر	Doğrudan bağlantıda doğrulandı
+فقط از مسیر VPN پاسخ داد	Responded only through VPN	Ответил только через VPN	仅通过 VPN 响应	استجاب عبر VPN فقط	Yalnızca VPN üzerinden yanıt verdi
+تنظیمات برنامه	App settings	Настройки приложения	应用设置	إعدادات التطبيق	Uygulama ayarları
+هر بخش را برای دیدن گزینه‌های همان موضوع باز کنید.	Open a section to see its options.	Откройте раздел, чтобы увидеть его параметры.	打开分类以查看设置。	افتح قسماً لرؤية خياراته.	Seçenekleri görmek için bir bölüm açın.
+ظاهر و زبان	Appearance & language	Оформление и язык	外观和语言	المظهر واللغة	Görünüm ve dil
+پراکسی و DNS	Proxy & DNS	Прокси и DNS	代理和 DNS	الوكيل وDNS	Proxy ve DNS
+هسته و اتصال VPN	Engine & VPN	Ядро и VPN	内核和 VPN	المحرك وVPN	Motor ve VPN
+منابع و فایل اکسل	Sources & Excel	Источники и Excel	来源和 Excel	المصادر وExcel	Kaynaklar ve Excel
+عملکرد و گزارش	Performance & log	Производительность и журнал	性能和日志	الأداء والسجل	Performans ve günlük
+تلگرام	Telegram	Telegram	Telegram	تيليغرام	Telegram
+ویجت‌های صفحهٔ اصلی	Home widgets	Виджеты	桌面小组件	أدوات الشاشة الرئيسية	Ana ekran widget'ları
+نصب و به‌روزرسانی هسته	Install or update engine	Установка и обновление ядра	安装或更新内核	تثبيت المحرك أو تحديثه	Motoru yükle veya güncelle
+آزمون لینک یا کانفیگ دلخواه	Test a custom config	Проверить свою конфигурацию	测试自定义配置	فحص تكوين مخصص	Özel yapılandırmayı test et
+قطع اتصال یا توقف آزمون هسته	Disconnect or stop engine test	Отключить VPN или остановить тест	断开或停止内核测试	قطع الاتصال أو إيقاف الفحص	Bağlantıyı kes veya testi durdur
+مدیریت منابع	Manage sources	Управление источниками	管理来源	إدارة المصادر	Kaynakları yönet
+افزودن منبع	Add source	Добавить источник	添加来源	إضافة مصدر	Kaynak ekle
+دریافت الگوی اکسل	Save Excel template	Сохранить шаблон Excel	保存 Excel 模板	حفظ قالب Excel	Excel şablonunu kaydet
+وارد کردن منابع از اکسل	Import Excel sources	Импорт из Excel	从 Excel 导入来源	استيراد المصادر من Excel	Excel'den kaynak aktar
+آزمون ارتباط همهٔ منابع فعال	Check all enabled sources	Проверить активные источники	测试全部已启用来源	فحص كل المصادر النشطة	Tüm etkin kaynakları denetle
+گزارش نوع‌ها و منابع پیدا نشده	Missing types and sources	Нет данных по типам или источникам	缺少的类型和来源	الأنواع والمصادر المفقودة	Eksik türler ve kaynaklar
+تم گوشی	System theme	Системная тема	跟随系统	سمة النظام	Sistem teması
+تم تاریک	Dark	Тёмная	深色	داكن	Koyu
+تم روشن	Light	Светлая	浅色	فاتح	Açık
+تم برنامه	App theme	Тема приложения	应用主题	سمة التطبيق	Uygulama teması
+زبان برنامه	App language	Язык приложения	应用语言	لغة التطبيق	Uygulama dili
+اندازهٔ نوشته	Font size	Размер текста	字体大小	حجم الخط	Yazı boyutu
+ذخیره	Save	Сохранить	保存	حفظ	Kaydet
+بستن	Close	Закрыть	关闭	إغلاق	Kapat
+بازگشت	Back	Назад	返回	رجوع	Geri
+ادامه	Continue	Продолжить	继续	متابعة	Devam et
+انصراف	Cancel	Отмена	取消	إلغاء	İptal
+لغو	Cancel	Отмена	取消	إلغاء	İptal
+شروع	Start	Начать	开始	بدء	Başlat
+ارسال	Send	Отправить	发送	إرسال	Gönder
+خروج	Sign out	Выйти	退出登录	تسجيل الخروج	Çıkış yap
+فعال	Enabled	Включено	已启用	مفعّل	Etkin
+غیرفعال	Disabled	Выключено	已禁用	معطّل	Devre dışı
+پراکسی آزمون	Test proxy	Прокси для проверки	测试代理	وكيل الفحص	Test proxy'si
+پراکسی دریافت فهرست	Source-list proxy	Прокси для загрузки списков	列表下载代理	وكيل تنزيل القوائم	Liste indirme proxy'si
+پراکسی بالادستی اتصال	Upstream VPN proxy	Прокси перед VPN	上游 VPN 代理	الوكيل الأولي للاتصال	VPN üst akış proxy'si
+DNS آزمون	Test DNS	DNS для теста	测试 DNS	‏DNS للفحص	Test DNS'i
+DNS اتصال	Connection DNS	DNS для соединения	连接 DNS	‏DNS للاتصال	Bağlantı DNS'i
+DNS سیستم	System DNS	Системный DNS	系统 DNS	‏DNS النظام	Sistem DNS'i
+DoH سفارشی	Custom DoH	Свой DoH	自定义 DoH	خادم DoH مخصص	Özel DoH
+سرور یا IP	Server or IP	Сервер или IP	服务器或 IP	الخادم أو IP	Sunucu veya IP
+پورت	Port	Порт	端口	المنفذ	Bağlantı noktası
+نام کاربری (اختیاری)	Username (optional)	Имя пользователя (необязательно)	用户名（可选）	اسم المستخدم (اختياري)	Kullanıcı adı (isteğe bağlı)
+گذرواژه (اختیاری)	Password (optional)	Пароль (необязательно)	密码（可选）	كلمة المرور (اختيارية)	Parola (isteğe bağlı)
+نشانی HTTPS	HTTPS URL	Адрес HTTPS	HTTPS 地址	عنوان HTTPS	HTTPS adresi
+سهم پردازش هم‌زمان	Concurrent worker share	Доля параллельных задач	并发任务比例	نسبة مهام الفحص المتزامنة	Eşzamanlı işlem payı
+آزمون کامل کانفیگ‌ها با هسته	Verify full config tunnels	Полная проверка туннелей	测试完整配置隧道	فحص أنفاق التكوين كاملة	Tünelleri tam doğrula
+تعیین ریجن هنگام پایش	Measure exit region	Определять регион выхода	验证出口地区	قياس منطقة الخروج	Çıkış bölgesini ölç
+حذف موارد بی‌پاسخ از آزمون بعدی	Skip repeatedly unresponsive servers	Пропускать недоступные серверы	跳过反复无响应的服务器	تخطي الخوادم غير المستجيبة	Yanıt vermeyen sunucuları atla
+به خاطر سپردن موارد بی‌پاسخ	Remember unresponsive servers	Запоминать недоступные серверы	记录无响应的服务器	تذكر الخوادم غير المستجيبة	Yanıt vermeyen sunucuları hatırla
+بیدار نگه‌داشتن پردازنده هنگام پایش	Keep CPU awake during monitoring	Не усыплять ЦП при мониторинге	监测时保持处理器唤醒	إبقاء المعالج نشطاً أثناء الفحص	İzleme sırasında işlemciyi uyanık tut
+ثبت گزارش فعالیت	Record activity log	Записывать журнал	记录活动日志	تسجيل النشاط	Etkinlikleri kaydet
+فهرست سرورهای فیلترشده	Excluded servers	Исключённые серверы	排除的服务器	الخوادم المستبعدة	Hariç tutulan sunucular
+تنظیمات باتری اندروید	Android battery settings	Настройки батареи Android	Android 电池设置	إعدادات بطارية Android	Android pil ayarları
+محدودهٔ جست‌وجو	Scan limits	Ограничения проверки	扫描范围	حدود الفحص	Tarama sınırları
+سقف بررسی	Max checks	Лимит проверок	最大测试数	الحد الأقصى للفحوصات	En fazla test
+تعداد پاسخ فعال	Verified results target	Цель по успешным тестам	目标可用数量	عدد النتائج المؤكدة	Doğrulanan sonuç hedefi
+سقف بررسی · صفر یعنی بدون سقف	Max checks · 0 = unlimited	Проверок · 0 без лимита	最大测试数 · 0 表示不限	عدد الفحوصات · 0 بلا حد	Test sınırı · 0 sınırsız
+توقف پس از این تعداد پاسخ تأییدشده	Stop after this many verified results	Остановка после нужного числа ответов	达到指定可用数量后停止	التوقف بعد عدد النتائج المؤكدة	Bu kadar sonuç doğrulanınca dur
+با رسیدن به هرکدام از دو حد، آزمون متوقف می‌شود. صفر یعنی این حد اعمال نشود.	The test stops at either limit. Use zero to disable a limit.	Проверка остановится при любом лимите. Ноль отключает лимит.	达到任一限制后停止。输入 0 可取消限制。	يتوقف الفحص عند أي حد. استخدم صفراً لتعطيل الحد.	Test ilk sınıra ulaşınca durur. Sınırı kaldırmak için 0 girin.
+گزارش فعالیت	Activity log	Журнал действий	活动日志	سجل النشاط	Etkinlik günlüğü
+زمان اجرا، مسیر و مراحل بررسی در اینجا ثبت می‌شوند.	Timestamps and scan stages are recorded here.	Здесь записаны время и этапы проверки.	在此记录运行时间和扫描阶段。	تُسجّل هنا أوقات التشغيل ومراحل الفحص.	Zaman ve tarama aşamaları burada kaydedilir.
+کپی گزارش	Copy log	Копировать журнал	复制日志	نسخ السجل	Günlüğü kopyala
+ذخیرهٔ گزارش	Save log	Сохранить журнал	保存日志	حفظ السجل	Günlüğü kaydet
+گزارشی ثبت نشده است.	No log entries yet.	Журнал пока пуст.	暂无日志。	لا توجد سجلات بعد.	Henüz günlük kaydı yok.
+افزودن ویجت IP	Add IP widget	Добавить виджет IP	添加 IP 小组件	إضافة أداة IP	IP widget'ı ekle
+افزودن ویجت شبکه	Add network widget	Добавить виджет сети	添加网络小组件	إضافة أداة الشبكة	Ağ widget'ı ekle
+نصب هستهٔ تلگرام	Install Telegram engine	Установить ядро Telegram	安装 Telegram 内核	تثبيت محرك تيليغرام	Telegram motorunu yükle
+تنظیم API تلگرام	Telegram API credentials	Данные Telegram API	Telegram API 凭据	بيانات Telegram API	Telegram API bilgileri
+ورود یا ادامهٔ ورود	Sign in or continue	Войти или продолжить	登录或继续	تسجيل الدخول أو المتابعة	Giriş yap veya devam et
+جست‌وجوی متن کانال‌های من	Search my channels	Поиск в моих каналах	搜索我的频道	البحث في قنواتي	Kanallarımda ara
+توقف خواندن کانال‌ها	Stop reading channels	Остановить чтение каналов	停止读取频道	إيقاف قراءة القنوات	Kanal okumayı durdur
+تنظیم ربات و کانال مقصد	Bot and target channel	Бот и канал назначения	机器人和目标频道	البوت والقناة المستهدفة	Bot ve hedef kanal
+خروج از نشست تلگرام	Sign out of Telegram	Выйти из Telegram	退出 Telegram	الخروج من تيليغرام	Telegram'dan çıkış
+نشست تلگرام فعال است.	Telegram session is active.	Сеанс Telegram активен.	Telegram 会话已连接。	جلسة تيليغرام نشطة.	Telegram oturumu etkin.
+شماره با کد کشور	Phone with country code	Телефон с кодом страны	含国家代码的手机号	الهاتف مع رمز البلد	Ülke koduyla telefon
+کد ورود تلگرام	Telegram login code	Код входа Telegram	Telegram 登录验证码	رمز دخول تيليغرام	Telegram giriş kodu
+رمز دومرحله‌ای	Two-step verification password	Пароль двухэтапной проверки	两步验证密码	كلمة مرور التحقق بخطوتين	İki adımlı doğrulama parolası
+آدرس ایمیل	Email address	Электронная почта	电子邮箱	البريد الإلكتروني	E-posta adresi
+کد ایمیل	Email code	Код из письма	邮件验证码	رمز البريد الإلكتروني	E-posta kodu
+ارسال موارد تأییدشده با ربات	Post verified results with bot	Опубликовать проверенные записи ботом	用机器人发布已验证配置	نشر النتائج المؤكدة عبر البوت	Doğrulanan sonuçları botla gönder
+شناسهٔ عددی کانال مقصد	Numeric target channel ID	Числовой ID канала	目标频道数字 ID	المعرف الرقمي للقناة المستهدفة	Hedef kanal sayısal kimliği
+افزودن به تلگرام	Add to Telegram	Добавить в Telegram	添加到 Telegram	إضافة إلى تيليغرام	Telegram'a ekle
+کپی لینک تلگرام	Copy Telegram link	Копировать ссылку Telegram	复制 Telegram 链接	نسخ رابط تيليغرام	Telegram bağlantısını kopyala
+کپی کانفیگ	Copy config	Копировать конфигурацию	复制配置	نسخ التكوين	Yapılandırmayı kopyala
+آزمون واقعی با هستهٔ داخلی	Test with built-in engine	Проверить через ядро	通过内核测试	الفحص بالمحرك الداخلي	Yerleşik motorla test et
+اتصال VPN در همین برنامه	Connect VPN here	Подключить VPN здесь	在应用内连接 VPN	اتصال VPN داخل التطبيق	Buradan VPN'e bağlan
+DNS اختصاصی آزمون این مورد	Custom DNS for this test	Свой DNS для этой проверки	本次测试的自定义 DNS	‏DNS مخصص لهذا الفحص	Bu test için özel DNS
+آزمون مفصل سرعت و تأخیر	Speed and latency test	Тест скорости и задержки	速度和延迟测试	اختبار السرعة والتأخير	Hız ve gecikme testi
+روش ورود دستی	Manual import	Ручной импорт	手动导入	الاستيراد اليدوي	Elle içe aktar
+انتخاب همه	Select all	Выбрать всё	全选	تحديد الكل	Tümünü seç
+نوع‌های پایش	Protocol types	Типы протоколов	协议类型	أنواع البروتوكولات	Protokol türleri
+نشستی ذخیره نشده است.	No saved sessions.	Нет сохранённых сеансов.	没有已保存的会话。	لا توجد جلسات محفوظة.	Kayıtlı oturum yok.
+خواندن نشست ممکن نشد.	Could not read session.	Не удалось прочитать сеанс.	无法读取会话。	تعذر قراءة الجلسة.	Oturum okunamadı.
+یک عملیات در حال اجراست.	An operation is already running.	Выполняется другая операция.	已有任务正在运行。	هناك عملية قيد التشغيل.	Bir işlem zaten çalışıyor.
+آزمون مسیرها	Testing routes	Проверка маршрутов	正在测试路径	فحص المسارات	Rotalar test ediliyor
+آزمون کامل شد.	Test complete.	Проверка завершена.	测试完成。	اكتمل الفحص.	Test tamamlandı.
+دریافت منابع انتخاب‌شده	Downloading selected sources	Загрузка выбранных источников	正在下载所选来源	تنزيل المصادر المختارة	Seçili kaynaklar indiriliyor
+در انتظار مسیر انتخاب‌شده	Waiting for selected route	Ожидание маршрута	等待所选路径	بانتظار المسار المحدد	Seçili rota bekleniyor
+پایش با VPN	Monitoring with VPN	Мониторинг с VPN	使用 VPN 监测	المراقبة عبر VPN	VPN ile izleme
+پایش بدون VPN	Monitoring without VPN	Мониторинг без VPN	不使用 VPN 监测	المراقبة دون VPN	VPN olmadan izleme
+نتایج ذخیره‌شده	Saved results	Сохранённые результаты	已保存的结果	النتائج المحفوظة	Kayıtlı sonuçlar
+بی‌پاسخ	No response	Нет ответа	无响应	لا استجابة	Yanıt yok
+بدون آزمون	Untested	Не проверено	未测试	لم يُفحص	Test edilmedi
+در صف	Queued	В очереди	排队中	في الانتظار	Sırada
+کانفیگ VPN پایش خودکار	Automatic monitoring VPN config	VPN для автоматической проверки	自动监测 VPN 配置	تكوين VPN للمراقبة التلقائية	Otomatik izleme VPN yapılandırması
+روشن و خاموش کردن VPN خود برنامه	Control this app’s VPN	Управлять VPN приложения	控制本应用的 VPN	التحكم في VPN التطبيق	Uygulamanın VPN'ini yönet
+رد کردن موارد فقط قابل دسترس با VPN در مسیر مستقیم	Skip VPN-only results on the direct route	Пропускать доступное только через VPN	直连时跳过仅 VPN 可用的项	تخطي ما يعمل عبر VPN فقط عند الفحص المباشر	Doğrudan testte yalnız VPN ile çalışanları atla
