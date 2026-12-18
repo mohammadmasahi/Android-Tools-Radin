@@ -39,3 +39,10 @@ Open the version-specific guide for setup, source and limitations. Installable a
 برای روش راه‌اندازی، سورس و محدودیت‌ها به راهنمای همان نسخه مراجعه کنید. فایل نصب در صورت وجود پس از بررسی در بخش Releases مخزن ارائه می‌شود؛ انتشار آن هنوز تأیید نشده است.
 
 **پیش از استفاده:** فهرست ثابت شامل Google Play است؛ اگر فروشگاه را نیاز دارید APPLY را تأیید نکنید. تغییر بسته‌ها ممکن است عملکرد گوشی را مختل کند؛ محافظ‌های مدل و رام را دور نزنید.
+
+
+## Modular development | توسعه ماژولار
+
+Development branch: `module/poco-debloat`. Integration target: `develop`. Existing versions are preserved; readiness is not yet verified.
+
+این ماژول پس از آزمون و بررسی رابط‌ها به نرم‌افزار جامع متصل خواهد شد.

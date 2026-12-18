@@ -49,3 +49,10 @@ Open the version-specific guide for setup, source and limitations. Installable a
 برای روش راه‌اندازی، سورس و محدودیت‌ها به راهنمای همان نسخه مراجعه کنید. فایل نصب در صورت وجود پس از بررسی در بخش Releases مخزن ارائه می‌شود؛ انتشار آن هنوز تأیید نشده است.
 
 **پیش از استفاده:** هر شش نسخه شناسه app.naghola.proxy دارند؛ سازگاری به‌روزرسانی در Android به کلید امضا و versionCode نیز وابسته است. APK یا هسته تأییدنشده را نصب نکنید. اعلان‌های شخص ثالث و فهرست مسیرهای همراه را بررسی کنید.
+
+
+## Modular development | توسعه ماژولار
+
+Development branch: `module/naghola`. Integration target: `develop`. Existing versions are preserved; readiness is not yet verified.
+
+این ماژول پس از آزمون و بررسی رابط‌ها به نرم‌افزار جامع متصل خواهد شد.

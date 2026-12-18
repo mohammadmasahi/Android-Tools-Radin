@@ -39,3 +39,10 @@ Open the version-specific guide for setup, source and limitations. Installable a
 برای روش راه‌اندازی، سورس و محدودیت‌ها به راهنمای همان نسخه مراجعه کنید. فایل نصب در صورت وجود پس از بررسی در بخش Releases مخزن ارائه می‌شود؛ انتشار آن هنوز تأیید نشده است.
 
 **پیش از استفاده:** صفحه‌کلید ذاتاً با ورودی حساس سروکار دارد. قبل از توزیع، مجوزهای دسترسی، مجوز واژه‌نامه و امضا را بررسی کنید؛ APK بازیابی‌شده ممیزی‌شده فرض نشود.
+
+
+## Modular development | توسعه ماژولار
+
+Development branch: `module/disconnected-keyboard`. Integration target: `develop`. Existing versions are preserved; readiness is not yet verified.
+
+این ماژول پس از آزمون و بررسی رابط‌ها به نرم‌افزار جامع متصل خواهد شد.
